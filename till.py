@@ -13,8 +13,10 @@ def receipt(items, discount=None):
     """The receipt as text, one line per item and then the total.
 
     With a percentage ``discount``, a Discount line shows the pence taken off
-    before the reduced total.
+    before the reduced total. A discount below 0% or above 100% is refused.
     """
+    if discount is not None and not 0 <= discount <= 100:
+        raise ValueError(f"discount must be between 0 and 100 percent, not {discount}")
     lines = [f"{name} x{quantity} {price * quantity}" for name, price, quantity in items]
     total = subtotal(items)
     if discount:

@@ -26,6 +26,18 @@ class TillTest(unittest.TestCase):
             "Tea x2 500\nCake x1 325\nDiscount 103\nTotal 722",
         )
 
+    def test_discount_outside_0_to_100_percent_is_refused(self):
+        for discount in (100.5, 150, -0.5, -10):
+            with self.subTest(discount=discount):
+                with self.assertRaises(ValueError):
+                    receipt(ITEMS, discount=discount)
+
+    def test_full_discount_makes_the_bill_free(self):
+        self.assertEqual(
+            receipt(ITEMS, discount=100),
+            "Tea x2 500\nCake x1 325\nDiscount 825\nTotal 0",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
