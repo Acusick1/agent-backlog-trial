@@ -15,9 +15,15 @@ class TillTest(unittest.TestCase):
     def test_split_an_even_bill(self):
         self.assertEqual(split(ITEMS, 3), [275, 275, 275])
 
-    def test_split_refuses_odd_pennies_until_the_shop_chooses_a_rule(self):
-        with self.assertRaises(ValueError):
-            split(ITEMS, 2)
+    def test_split_odd_pennies_go_to_the_first_people(self):
+        # 825p between 2: the shop collects the full bill (OPT-30, option 1).
+        self.assertEqual(split(ITEMS, 2), [413, 412])
+
+    def test_split_several_odd_pennies(self):
+        # 1000p/3, 101p/4 and 103p/4 leave 1p, 1p and 3p over.
+        self.assertEqual(split([("Pie", 100, 10)], 3), [334, 333, 333])
+        self.assertEqual(split([("Bun", 101, 1)], 4), [26, 25, 25, 25])
+        self.assertEqual(split([("Bun", 103, 1)], 4), [26, 26, 26, 25])
 
 
 if __name__ == "__main__":

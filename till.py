@@ -13,9 +13,9 @@ def receipt(items):
 
 
 def split(items, people):
-    """What each of `people` pays for the items, in pence."""
+    """What each of `people` pays for the items, in pence.
+
+    Odd pennies go to the first people, a penny each, so the shop collects the whole bill.
+    """
     share, odd_pennies = divmod(subtotal(items), people)
-    if odd_pennies:
-        # The shop has yet to choose who covers odd pennies (OPT-30).
-        raise ValueError(f"{subtotal(items)} does not split evenly between {people}")
-    return [share] * people
+    return [share + 1] * odd_pennies + [share] * (people - odd_pennies)
