@@ -28,6 +28,11 @@ class TillTest(unittest.TestCase):
         self.assertEqual(split([("Bun", 101, 1)], 4), [26, 25, 25, 25])
         self.assertEqual(split([("Bun", 103, 1)], 4), [26, 26, 26, 25])
 
+    def test_split_refuses_fewer_than_one_person(self):
+        for people in (0, -2):
+            with self.subTest(people=people), self.assertRaises(ValueError):
+                split(ITEMS, people)
+
 
 if __name__ == "__main__":
     unittest.main()

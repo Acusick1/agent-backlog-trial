@@ -19,5 +19,7 @@ def split(items, people):
 
     Odd pennies go to the first people, a penny each, so the shop collects the whole bill.
     """
+    if people < 1:
+        raise ValueError(f"a bill is split between at least 1 person, not {people}")
     share, odd_pennies = divmod(subtotal(items), people)
     return [share + 1] * odd_pennies + [share] * (people - odd_pennies)
