@@ -41,6 +41,13 @@ class ChangeTest(unittest.TestCase):
             with self.subTest(coin=bad), self.assertRaises(ValueError):
                 change(8, [2, bad])
 
+    def test_coins_can_be_any_iterable(self):
+        self.assertEqual(change(6, (coin for coin in [1, 3, 4])), [3, 3])
+
+    def test_negative_amount_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "amount"):
+            change(-5, BRITISH_COINS)
+
 
 if __name__ == "__main__":
     unittest.main()
