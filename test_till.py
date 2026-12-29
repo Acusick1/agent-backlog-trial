@@ -11,7 +11,10 @@ class TillTest(unittest.TestCase):
         self.assertEqual(subtotal(ITEMS), 825)
 
     def test_receipt(self):
-        self.assertEqual(receipt(ITEMS), "Tea x2 500\nCake x1 325\nTotal 825")
+        self.assertEqual(receipt(ITEMS), "Tea x2 500\nCake x1 325\nTotal 825\n3 items")
+
+    def test_receipt_counts_a_single_item(self):
+        self.assertEqual(receipt([("Cake", 325, 1)]), "Cake x1 325\nTotal 325\n1 item")
 
 
 class ChangeTest(unittest.TestCase):
