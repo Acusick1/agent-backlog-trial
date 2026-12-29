@@ -1,8 +1,9 @@
 import unittest
 
-from till import receipt, split, subtotal
+from till import change, receipt, split, subtotal
 
 ITEMS = [("Tea", 250, 2), ("Cake", 325, 1)]
+BRITISH_COINS = [1, 2, 5, 10, 20, 50, 100, 200]
 
 
 class TillTest(unittest.TestCase):
@@ -32,6 +33,41 @@ class TillTest(unittest.TestCase):
         for people in (0, -2):
             with self.subTest(people=people), self.assertRaises(ValueError):
                 split(ITEMS, people)
+
+
+class ChangeTest(unittest.TestCase):
+    def test_fewest_coins_when_largest_first_would_use_more(self):
+        self.assertEqual(change(6, [1, 3, 4]), [3, 3])
+
+    def test_british_coins_largest_first(self):
+        self.assertEqual(
+            change(388, BRITISH_COINS), [200, 100, 50, 20, 10, 5, 2, 1]
+        )
+
+    def test_order_of_coins_given_does_not_matter(self):
+        self.assertEqual(change(388, BRITISH_COINS[::-1]), change(388, BRITISH_COINS))
+
+    def test_nothing_owed_needs_no_coins(self):
+        self.assertEqual(change(0, BRITISH_COINS), [])
+
+    def test_amount_the_coins_cannot_make(self):
+        with self.assertRaises(ValueError):
+            change(7, [2, 4])
+
+    def test_amount_up_to_ten_thousand(self):
+        self.assertEqual(change(10_000, [1, 3, 4]), [4] * 2500)
+
+    def test_coins_must_be_worth_something(self):
+        for bad in (0, -1):
+            with self.subTest(coin=bad), self.assertRaises(ValueError):
+                change(8, [2, bad])
+
+    def test_coins_can_be_any_iterable(self):
+        self.assertEqual(change(6, (coin for coin in [1, 3, 4])), [3, 3])
+
+    def test_negative_amount_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "amount"):
+            change(-5, BRITISH_COINS)
 
 
 if __name__ == "__main__":
