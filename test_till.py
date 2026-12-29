@@ -20,7 +20,7 @@ class TillTest(unittest.TestCase):
         self.assertEqual(split(ITEMS, 3), [275, 275, 275])
 
     def test_split_odd_pennies_go_to_the_first_people(self):
-        # 825p between 2: the shop collects the full bill (OPT-30, option 1).
+        # 825p between 2: the first person pays the odd penny, so the shop collects the full bill.
         self.assertEqual(split(ITEMS, 2), [413, 412])
 
     def test_split_several_odd_pennies(self):

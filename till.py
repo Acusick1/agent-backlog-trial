@@ -17,12 +17,12 @@ def receipt(items):
 
 
 def split(items, people):
-    """What each of `people` pays for the items, in pence.
+    """What each of people pays for the items, in pence.
 
     Odd pennies go to the first people, a penny each, so the shop collects the whole bill.
     """
     if people < 1:
-        raise ValueError(f"a bill is split between at least 1 person, not {people}")
+        raise ValueError(f"people must be at least 1, got {people}")
     share, odd_pennies = divmod(subtotal(items), people)
     return [share + 1] * odd_pennies + [share] * (people - odd_pennies)
 
