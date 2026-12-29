@@ -20,6 +20,9 @@ class TillTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Cake"):
             subtotal([("Tea", 250, 2), ("Cake", 325, -1)])
 
+    def test_subtotal_items_can_be_any_iterable(self):
+        self.assertEqual(subtotal(item for item in ITEMS), 825)
+
     def test_receipt_refuses_a_negative_quantity_naming_the_item(self):
         with self.assertRaisesRegex(ValueError, "Cake"):
             receipt([("Tea", 250, 2), ("Cake", 325, -1)])

@@ -10,17 +10,20 @@ def subtotal(items):
 
     Raises ValueError naming the item when a quantity is negative.
     """
-    for name, _, quantity in items:
+    total = 0
+    for name, price, quantity in items:
         if quantity < 0:
             raise ValueError(f"quantity of {name} must not be negative, got {quantity}")
-    return sum(price * quantity for _, price, quantity in items)
+        total += price * quantity
+    return total
 
 
 def receipt(items, discount=None):
     """The receipt as text: one line per item, then the total, then how many items were bought.
 
     With a percentage ``discount``, a Discount line shows the pence taken off
-    before the reduced total. A discount below 0% or above 100% is refused.
+    before the reduced total. A discount below 0% or above 100% is refused,
+    and so is a negative quantity, with a ValueError naming the item.
     """
     if discount is not None and not 0 <= discount <= 100:
         raise ValueError(f"discount must be between 0 and 100 percent, not {discount}")
