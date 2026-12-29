@@ -1,0 +1,7 @@
+{
+  "OTEL_EXPORTER_OTLP_ENDPOINT": "http://127.0.0.1:6126/v1/traces",
+  "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+  "OTEL_RESOURCE_ATTRIBUTES": "openinference.project.name=agent-backlog-trial",
+  "batch": { "on_stop": false },
+  "capture": { "mode": "full", "mask": true }
+}
