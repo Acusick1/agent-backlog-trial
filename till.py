@@ -10,7 +10,7 @@ def subtotal(items):
 
 
 def receipt(items, discount=None):
-    """The receipt as text, one line per item and then the total.
+    """The receipt as text: one line per item, then the total, then how many items were bought.
 
     With a percentage ``discount``, a Discount line shows the pence taken off
     before the reduced total. A discount below 0% or above 100% is refused.
@@ -24,4 +24,6 @@ def receipt(items, discount=None):
         taken_off = math.floor(total * Fraction(str(discount)) / 100 + Fraction(1, 2))
         lines.append(f"Discount {taken_off}")
         total -= taken_off
-    return "\n".join([*lines, f"Total {total}"])
+    count = sum(quantity for _, _, quantity in items)
+    count_line = f"{count} item" if count == 1 else f"{count} items"
+    return "\n".join([*lines, f"Total {total}", count_line])
