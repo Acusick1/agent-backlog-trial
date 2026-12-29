@@ -4,7 +4,13 @@ from collections import deque
 
 
 def subtotal(items):
-    """Total price of (name, price, quantity) items."""
+    """Total price of (name, price, quantity) items.
+
+    Raises ValueError naming the item when a quantity is negative.
+    """
+    for name, _, quantity in items:
+        if quantity < 0:
+            raise ValueError(f"quantity of {name} must not be negative, got {quantity}")
     return sum(price * quantity for _, price, quantity in items)
 
 

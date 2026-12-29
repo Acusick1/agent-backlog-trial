@@ -16,6 +16,19 @@ class TillTest(unittest.TestCase):
     def test_receipt_counts_a_single_item(self):
         self.assertEqual(receipt([("Cake", 325, 1)]), "Cake x1 325\nTotal 325\n1 item")
 
+    def test_subtotal_refuses_a_negative_quantity_naming_the_item(self):
+        with self.assertRaisesRegex(ValueError, "Cake"):
+            subtotal([("Tea", 250, 2), ("Cake", 325, -1)])
+
+    def test_receipt_refuses_a_negative_quantity_naming_the_item(self):
+        with self.assertRaisesRegex(ValueError, "Cake"):
+            receipt([("Tea", 250, 2), ("Cake", 325, -1)])
+
+    def test_a_quantity_of_zero_is_fine(self):
+        items = [("Tea", 250, 0), ("Cake", 325, 1)]
+        self.assertEqual(subtotal(items), 325)
+        self.assertEqual(receipt(items), "Tea x0 0\nCake x1 325\nTotal 325\n1 item")
+
 
 class ChangeTest(unittest.TestCase):
     def test_fewest_coins_when_largest_first_would_use_more(self):
