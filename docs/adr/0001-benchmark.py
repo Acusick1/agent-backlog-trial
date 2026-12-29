@@ -25,13 +25,13 @@ def dp_by_amount(amount, coins):
     """Bottom-up DP with the amount in the outer loop."""
     fewest = [0] + [None] * amount
     last_coin = [0] * (amount + 1)
-    for subtotal in range(1, amount + 1):
+    for part in range(1, amount + 1):
         for coin in coins:
-            if coin > subtotal or fewest[subtotal - coin] is None:
+            if coin > part or fewest[part - coin] is None:
                 continue
-            count = fewest[subtotal - coin] + 1
-            if fewest[subtotal] is None or count < fewest[subtotal]:
-                fewest[subtotal], last_coin[subtotal] = count, coin
+            count = fewest[part - coin] + 1
+            if fewest[part] is None or count < fewest[part]:
+                fewest[part], last_coin[part] = count, coin
     if fewest[amount] is None:
         raise ValueError(f"cannot make {amount}")
     return _walk_back(amount, last_coin)
@@ -43,10 +43,10 @@ def dp_by_coin(amount, coins):
     fewest = [0] + [unreachable] * amount
     last_coin = [0] * (amount + 1)
     for coin in set(coins):
-        for subtotal in range(coin, amount + 1):
-            count = fewest[subtotal - coin] + 1
-            if count < fewest[subtotal]:
-                fewest[subtotal], last_coin[subtotal] = count, coin
+        for part in range(coin, amount + 1):
+            count = fewest[part - coin] + 1
+            if count < fewest[part]:
+                fewest[part], last_coin[part] = count, coin
     if fewest[amount] == unreachable:
         raise ValueError(f"cannot make {amount}")
     return _walk_back(amount, last_coin)
@@ -62,6 +62,7 @@ def _walk_back(amount, last_coin):
 
 
 def _coins_or_none(approach, amount, coins):
+    """The coins approach gives, or None when it cannot make amount."""
     try:
         return approach(amount, coins)
     except ValueError:
@@ -87,7 +88,8 @@ def check_random_agreement(trials=3_000, seed=31):
         coins = [rng.randint(1, 39) for _ in range(rng.randint(1, 5))]
         amount = rng.randint(0, 500)
         given = _coins_or_none(change, amount, coins)
-        assert _coin_count(dp_by_coin, amount, coins) == _coin_count(change, amount, coins), (amount, coins)
+        fewest = _coin_count(dp_by_coin, amount, coins)
+        assert fewest == (None if given is None else len(given)), (amount, coins, given)
         if given is not None:
             assert sum(given) == amount and set(given) <= set(coins), (amount, coins, given)
             assert given == sorted(given, reverse=True), (amount, coins, given)
@@ -98,11 +100,14 @@ def main():
     approaches = [dp_by_amount, dp_by_coin, change]
     check_random_agreement()
     print(f"CPython {platform.python_version()} on {platform.machine()}")
-    print("coins | amount | " + " | ".join(a.__name__ for a in approaches) + " (ms)")
+    names = " | ".join(approach.__name__ for approach in approaches)
+    print(f"coins | amount | {names} (ms)")
     for coins, amount in CASES:
-        counts = {_coin_count(a, amount, coins) for a in approaches}
+        counts = {_coin_count(approach, amount, coins) for approach in approaches}
         assert len(counts) == 1, (amount, coins, counts)
-        timings = " | ".join(f"{_best_ms(a, amount, coins):.2f}" for a in approaches)
+        timings = " | ".join(
+            f"{_best_ms(approach, amount, coins):.2f}" for approach in approaches
+        )
         print(f"{coins} | {amount} | {timings}")
 
 

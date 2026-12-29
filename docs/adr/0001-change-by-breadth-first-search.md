@@ -17,11 +17,13 @@ The code we timed is in [`0001-benchmark.py`](0001-benchmark.py); run it with `p
 | 2, 4 | 9,999 | cannot be made | 0.61 | 0.54 | 0.34 |
 | 1 to 20 | 10,000 | 500 | 6.66 | 5.69 | 3.97 |
 
-All three agreed on these cases. The script also checks that BFS gives as few coins as the DP on 3,000 random coin sets and amounts. The coin-outer DP is the one to beat. Against it, BFS was about a third faster on 2, 4 and on 1 to 20, a few percent faster on British coins and on 1, 3, 4, and 13% slower on 7, 13, 29, 31. All take time proportional to amount × number of coins at worst, and all are a few milliseconds at 10,000. We chose BFS because it is never far behind and is well ahead when there are many coins or they share a factor.
+All three agreed on these cases. The script also checks that BFS gives as few coins as the DP on 3,000 random coin sets and amounts. The coin-outer DP is the one to beat. Against it, BFS was about a third faster on 2, 4 and on 1 to 20, and a few percent faster on British coins and on 1, 3, 4. On 7, 13, 29, 31 the DP was 13% faster. All take time proportional to amount × number of coins at worst, and all are a few milliseconds at 10,000. We chose BFS because it is never far behind and is well ahead when there are many coins or they share a factor.
 
 Why BFS wins is narrower than it looks. Stopping at the first time nothing is left saves almost nothing for usual coin sets: for British coins at 9,999 it still visits all 10,000 remainders. It does skip remainders the coins cannot reach. When the coins share a factor, as 2 and 4 do, that is most of them, whether or not the amount can be made: 9,997 from 10, 15 and 25 visits only 1,999. The rest of the lead comes from doing less work per remainder in CPython.
 
 BFS keeps a dict of up to amount + 1 remainders, which takes more memory than a DP's lists. That is fine at these sizes: 1,000,000 with British coins took about 190 ms.
+
+These last two figures, the 1,999 remainders and the 190 ms, were measured separately and are not produced by the script.
 
 ## Considered options
 
