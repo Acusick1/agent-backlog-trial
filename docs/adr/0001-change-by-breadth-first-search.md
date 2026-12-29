@@ -11,13 +11,13 @@ The code we timed is in [`0001-benchmark.py`](0001-benchmark.py); run it with `p
 
 | Coins | Amount | Coins given | DP, by amount (ms) | DP, by coin (ms) | BFS (ms) |
 | --- | --- | --- | --- | --- | --- |
-| British, 1p to £2 | 9,999 | 56 | 2.46 | 2.59 | 1.88 |
-| 1, 3, 4 | 10,000 | 2,500 | 1.38 | 1.28 | 0.89 |
-| 7, 13, 29, 31 | 9,998 | 324 | 1.38 | 0.97 | 1.05 |
-| 2, 4 | 9,999 | cannot be made | 0.63 | 0.66 | 0.34 |
-| 1 to 20 | 10,000 | 500 | 5.91 | 7.77 | 3.98 |
+| British, 1p to £2 | 9,999 | 56 | 2.70 | 1.96 | 1.82 |
+| 1, 3, 4 | 10,000 | 2,500 | 1.22 | 0.93 | 0.90 |
+| 7, 13, 29, 31 | 9,998 | 324 | 1.47 | 0.89 | 1.02 |
+| 2, 4 | 9,999 | cannot be made | 0.61 | 0.54 | 0.34 |
+| 1 to 20 | 10,000 | 500 | 6.66 | 5.69 | 3.97 |
 
-All three agreed on these cases, and an independent DP agreed with BFS on 3,000 random coin sets and amounts. BFS was fastest in four of the five cases, by about 25–50%. On 7, 13, 29, 31 the coin-outer DP was 8% faster. All take time proportional to amount × number of coins at worst, and all are a few milliseconds at 10,000. So we chose BFS.
+All three agreed on these cases. The script also checks that BFS gives as few coins as the DP on 3,000 random coin sets and amounts. The coin-outer DP is the one to beat. Against it, BFS was about a third faster on 2, 4 and on 1 to 20, a few percent faster on British coins and on 1, 3, 4, and 13% slower on 7, 13, 29, 31. All take time proportional to amount × number of coins at worst, and all are a few milliseconds at 10,000. We chose BFS because it is never far behind and is well ahead when there are many coins or they share a factor.
 
 Why BFS wins is narrower than it looks. Stopping at the first time nothing is left saves almost nothing for usual coin sets: for British coins at 9,999 it still visits all 10,000 remainders. It does skip remainders the coins cannot reach. When the coins share a factor, as 2 and 4 do, that is most of them, whether or not the amount can be made: 9,997 from 10, 15 and 25 visits only 1,999. The rest of the lead comes from doing less work per remainder in CPython.
 
@@ -27,4 +27,5 @@ BFS keeps a dict of up to amount + 1 remainders, which takes more memory than a 
 
 - **Largest coin first** (greedy): fastest, but wrong for coin sets like 1, 3, 4. Rejected.
 - **Top-down recursion with memoisation**: also exact, but whenever there is a 1p coin it goes as deep as the amount, past CPython's default recursion limit of 1,000. Rejected without measuring.
-- **Bottom-up DP**: exact and close in speed, but slower in most of the cases we measured. Rejected.
+- **Bottom-up DP, coin on the outside**: exact and close in speed. It was slightly faster on one coin set, but much slower with many coins. Rejected.
+- **Bottom-up DP, amount on the outside**: exact, but slowest in every case. Rejected.
