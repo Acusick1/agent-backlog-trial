@@ -7,6 +7,7 @@ def subtotal(items):
 
 
 def receipt(items):
-    """The receipt as text, one line per item and then the total."""
+    """The receipt as text: one line per item, then the total, then how many items were bought."""
     lines = [f"{name} x{quantity} {price * quantity}" for name, price, quantity in items]
-    return "\n".join([*lines, f"Total {subtotal(items)}"])
+    count = sum(quantity for _, _, quantity in items)
+    return "\n".join([*lines, f"Total {subtotal(items)}", f"{count} item{'' if count == 1 else 's'}"])
