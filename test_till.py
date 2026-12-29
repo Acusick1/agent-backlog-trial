@@ -1,0 +1,17 @@
+import unittest
+
+from till import receipt, subtotal
+
+ITEMS = [("Tea", 250, 2), ("Cake", 325, 1)]
+
+
+class TillTest(unittest.TestCase):
+    def test_subtotal(self):
+        self.assertEqual(subtotal(ITEMS), 825)
+
+    def test_receipt(self):
+        self.assertEqual(receipt(ITEMS), "Tea x2 500\nCake x1 325\nTotal 825")
+
+
+if __name__ == "__main__":
+    unittest.main()
