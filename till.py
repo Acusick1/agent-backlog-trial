@@ -50,7 +50,12 @@ def most_expensive(items):
 
     When items tie, the one added first wins. An empty receipt gives None.
     """
-    return max(items, key=lambda item: item[1], default=None)
+    return max(items, key=_unit_price, default=None)
+
+
+def _unit_price(item):
+    _, price, _ = item
+    return price
 
 
 def split(items, people):
