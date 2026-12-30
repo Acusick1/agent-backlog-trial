@@ -11,7 +11,7 @@ This repo's issues are the ones in the project `Runner trial (throwaway)`. Searc
 - **Read**: the issue with its description, labels, assignee, relations and sub-issues, and every comment. Comments may need a separate call.
 - **Who can write**: every member of the workspace.
 - **Labels**: the triage roles are issue labels. Changing one keeps the issue's other labels.
-- **Status**: Linear's GitHub integration moves it as the pull request moves.
+- **Status**: set "In Progress", or the team's own name for it, when you claim an issue. Linear's GitHub integration moves it from there as the pull request moves.
 - **Parent**: the native sub-issue relation.
 - **Blocking**: the native "blocked by" relation. A blocker is open until its status is completed or canceled.
 - **Close**: comment, then set a completed status, or canceled for `wontfix`.
