@@ -28,8 +28,8 @@ def receipt(items, discount=None):
 
     With a percentage ``discount``, a Discount line shows the pence taken off
     before the reduced total. A discount below 0% or above 100% is refused,
-    and so is a negative price or quantity, with a ValueError naming the item,
-    and an item whose name is empty or only spaces.
+    and so is a negative price or quantity, with a ValueError naming the item.
+    An item whose name is empty or only spaces is refused too.
     """
     if discount is not None and not 0 <= discount <= 100:
         raise ValueError(f"discount must be between 0 and 100 percent, not {discount}")
