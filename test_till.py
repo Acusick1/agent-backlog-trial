@@ -95,6 +95,13 @@ class MostExpensiveTest(unittest.TestCase):
         # Tea costs more in all (500p) but Cake has the higher unit price.
         self.assertEqual(most_expensive(ITEMS), ("Cake", 325, 1))
 
+    def test_a_tie_goes_to_the_item_added_first(self):
+        items = [("Tea", 250, 2), ("Scone", 325, 1), ("Cake", 325, 3)]
+        self.assertEqual(most_expensive(items), ("Scone", 325, 1))
+
+    def test_an_empty_receipt_has_no_most_expensive_item(self):
+        self.assertIsNone(most_expensive([]))
+
 
 class ChangeTest(unittest.TestCase):
     def test_fewest_coins_when_largest_first_would_use_more(self):

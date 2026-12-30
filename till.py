@@ -42,8 +42,11 @@ def receipt(items, discount=None):
 
 
 def most_expensive(items):
-    """The (name, price, quantity) item with the highest unit price."""
-    return max(items, key=lambda item: item[1])
+    """The (name, price, quantity) item with the highest unit price.
+
+    When items tie, the one added first wins. An empty receipt gives None.
+    """
+    return max(items, key=lambda item: item[1], default=None)
 
 
 def split(items, people):
