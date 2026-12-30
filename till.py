@@ -42,7 +42,7 @@ def receipt(items, discount=None):
         total -= taken_off
     count = _items_bought(items)
     count_line = f"{count} item" if count == 1 else f"{count} items"
-    return "\n".join([*lines, f"Total {total}", count_line])
+    return "\n".join([*lines, f"Total {total}", count_line, f"Average {average_price(items)}"])
 
 
 def most_expensive(items):

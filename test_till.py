@@ -11,10 +11,17 @@ class TillTest(unittest.TestCase):
         self.assertEqual(subtotal(ITEMS), 825)
 
     def test_receipt(self):
-        self.assertEqual(receipt(ITEMS), "Tea x2 500\nCake x1 325\nTotal 825\n3 items")
+        self.assertEqual(receipt(ITEMS), "Tea x2 500\nCake x1 325\nTotal 825\n3 items\nAverage 275")
+
+    def test_receipt_ends_with_the_average_price_per_item(self):
+        # 575p for 2 items is 287.5p, which rounds up.
+        self.assertEqual(
+            receipt([("Tea", 250, 1), ("Cake", 325, 1)]),
+            "Tea x1 250\nCake x1 325\nTotal 575\n2 items\nAverage 288",
+        )
 
     def test_receipt_counts_a_single_item(self):
-        self.assertEqual(receipt([("Cake", 325, 1)]), "Cake x1 325\nTotal 325\n1 item")
+        self.assertEqual(receipt([("Cake", 325, 1)]), "Cake x1 325\nTotal 325\n1 item\nAverage 325")
 
     def test_subtotal_refuses_a_negative_quantity_naming_the_item(self):
         with self.assertRaisesRegex(ValueError, "Cake"):
@@ -30,7 +37,7 @@ class TillTest(unittest.TestCase):
     def test_a_quantity_of_zero_is_fine(self):
         items = [("Tea", 250, 0), ("Cake", 325, 1)]
         self.assertEqual(subtotal(items), 325)
-        self.assertEqual(receipt(items), "Tea x0 0\nCake x1 325\nTotal 325\n1 item")
+        self.assertEqual(receipt(items), "Tea x0 0\nCake x1 325\nTotal 325\n1 item\nAverage 325")
 
     def test_subtotal_refuses_a_negative_price_naming_the_item(self):
         with self.assertRaisesRegex(ValueError, "Cake"):
@@ -59,7 +66,7 @@ class TillTest(unittest.TestCase):
     def test_a_price_of_zero_is_fine(self):
         items = [("Tea", 0, 2), ("Cake", 325, 1)]
         self.assertEqual(subtotal(items), 325)
-        self.assertEqual(receipt(items), "Tea x2 0\nCake x1 325\nTotal 325\n3 items")
+        self.assertEqual(receipt(items), "Tea x2 0\nCake x1 325\nTotal 325\n3 items\nAverage 108")
 
     def test_split_an_even_bill(self):
         self.assertEqual(split(ITEMS, 3), [275, 275, 275])
@@ -83,14 +90,14 @@ class TillTest(unittest.TestCase):
         # 10% of 825 is 82.5p: the customer gets the extra half penny off.
         self.assertEqual(
             receipt(ITEMS, discount=10),
-            "Tea x2 500\nCake x1 325\nDiscount 83\nTotal 742\n3 items",
+            "Tea x2 500\nCake x1 325\nDiscount 83\nTotal 742\n3 items\nAverage 275",
         )
 
     def test_discount_rounds_to_nearest_penny(self):
         # 12.5% of 825 is 103.125p, so 103p comes off.
         self.assertEqual(
             receipt(ITEMS, discount=12.5),
-            "Tea x2 500\nCake x1 325\nDiscount 103\nTotal 722\n3 items",
+            "Tea x2 500\nCake x1 325\nDiscount 103\nTotal 722\n3 items\nAverage 275",
         )
 
     def test_discount_outside_0_to_100_percent_is_refused(self):
@@ -102,7 +109,7 @@ class TillTest(unittest.TestCase):
     def test_full_discount_makes_the_bill_free(self):
         self.assertEqual(
             receipt(ITEMS, discount=100),
-            "Tea x2 500\nCake x1 325\nDiscount 825\nTotal 0\n3 items",
+            "Tea x2 500\nCake x1 325\nDiscount 825\nTotal 0\n3 items\nAverage 275",
         )
 
 
