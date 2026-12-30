@@ -188,6 +188,14 @@ class ChangeTest(unittest.TestCase):
     def test_coins_can_be_any_iterable(self):
         self.assertEqual(change(6, (coin for coin in [1, 3, 4])), [3, 3])
 
+    def test_no_coins_are_refused_even_when_nothing_is_owed(self):
+        with self.assertRaisesRegex(ValueError, "no coins were given"):
+            change(0, [])
+
+    def test_no_coins_are_refused_when_something_is_owed(self):
+        with self.assertRaisesRegex(ValueError, "no coins were given"):
+            change(5, [])
+
     def test_negative_amount_is_refused(self):
         with self.assertRaisesRegex(ValueError, "amount"):
             change(-5, BRITISH_COINS)
