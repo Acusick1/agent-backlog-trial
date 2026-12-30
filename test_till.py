@@ -136,6 +136,11 @@ class AveragePriceTest(unittest.TestCase):
     def test_an_empty_receipt_averages_0(self):
         self.assertEqual(average_price([]), 0)
 
+    def test_average_refuses_a_negative_quantity_naming_the_item(self):
+        # The quantities add up to 0, so nothing seems bought, but Cake is still wrong.
+        with self.assertRaisesRegex(ValueError, "Cake"):
+            average_price([("Tea", 250, 1), ("Cake", 325, -1)])
+
 
 class ChangeTest(unittest.TestCase):
     def test_fewest_coins_when_largest_first_would_use_more(self):

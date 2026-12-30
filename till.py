@@ -57,14 +57,15 @@ def average_price(items):
     """The average price per item bought, in pence, counting quantities.
 
     Rounded to the nearest penny, with half a penny rounded up. An empty
-    receipt gives 0.
+    receipt gives 0. Items are checked as subtotal checks them.
     """
     items = list(items)
+    total = subtotal(items)
     count = sum(quantity for _, _, quantity in items)
     if not count:
         return 0
     # Whole-number arithmetic: adding half the count before dividing rounds half up.
-    return (2 * subtotal(items) + count) // (2 * count)
+    return (2 * total + count) // (2 * count)
 
 
 def _unit_price(item):
