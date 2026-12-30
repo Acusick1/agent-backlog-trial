@@ -32,6 +32,19 @@ class TillTest(unittest.TestCase):
         self.assertEqual(subtotal(items), 325)
         self.assertEqual(receipt(items), "Tea x0 0\nCake x1 325\nTotal 325\n1 item")
 
+    def test_subtotal_refuses_a_negative_price_naming_the_item(self):
+        with self.assertRaisesRegex(ValueError, "Cake"):
+            subtotal([("Tea", 250, 2), ("Cake", -325, 1)])
+
+    def test_receipt_refuses_a_negative_price_naming_the_item(self):
+        with self.assertRaisesRegex(ValueError, "Cake"):
+            receipt([("Tea", 250, 2), ("Cake", -325, 1)])
+
+    def test_a_price_of_zero_is_fine(self):
+        items = [("Tea", 0, 2), ("Cake", 325, 1)]
+        self.assertEqual(subtotal(items), 325)
+        self.assertEqual(receipt(items), "Tea x2 0\nCake x1 325\nTotal 325\n3 items")
+
     def test_split_an_even_bill(self):
         self.assertEqual(split(ITEMS, 3), [275, 275, 275])
 
