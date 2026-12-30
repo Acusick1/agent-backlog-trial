@@ -20,6 +20,9 @@ class TillTest(unittest.TestCase):
             "Tea x1 250\nCake x1 325\nTotal 575\n2 items\nAverage 288",
         )
 
+    def test_an_empty_receipt_has_no_average_line(self):
+        self.assertEqual(receipt([]), "Total 0\n0 items")
+
     def test_receipt_counts_a_single_item(self):
         self.assertEqual(receipt([("Cake", 325, 1)]), "Cake x1 325\nTotal 325\n1 item\nAverage 325")
 
