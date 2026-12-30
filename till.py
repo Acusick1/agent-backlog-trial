@@ -100,13 +100,16 @@ def change(amount, coins):
 
     Works for any set of coins, not only ones where taking the largest coin
     each time is enough: change(6, [1, 3, 4]) is [3, 3]. Raises ValueError
-    when amount is negative, when no combination of the coins makes it, or
-    when a coin is not worth at least 1.
+    when no coins are given, even for an amount of 0, when amount is
+    negative, when no combination of the coins makes it, or when a coin is
+    not worth at least 1.
     """
     coins = sorted(set(coins))
+    if not coins:
+        raise ValueError("no coins were given to make change from")
     if amount < 0:
         raise ValueError(f"amount must not be negative, got {amount}")
-    if coins and coins[0] < 1:
+    if coins[0] < 1:
         raise ValueError(f"every coin must be worth at least 1, got {coins}")
     # Breadth-first over what is left to pay: the first time nothing is left,
     # it took the fewest coins. See docs/adr/0001-change-by-breadth-first-search.md.
