@@ -53,6 +53,20 @@ def most_expensive(items):
     return max(items, key=_unit_price, default=None)
 
 
+def average_price(items):
+    """The average price per item bought, in pence, counting quantities.
+
+    Rounded to the nearest penny, with half a penny rounded up. An empty
+    receipt gives 0.
+    """
+    items = list(items)
+    count = sum(quantity for _, _, quantity in items)
+    if not count:
+        return 0
+    # Whole-number arithmetic: adding half the count before dividing rounds half up.
+    return (2 * subtotal(items) + count) // (2 * count)
+
+
 def _unit_price(item):
     _, price, _ = item
     return price

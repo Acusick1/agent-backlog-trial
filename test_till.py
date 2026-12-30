@@ -1,6 +1,6 @@
 import unittest
 
-from till import change, most_expensive, receipt, split, subtotal
+from till import average_price, change, most_expensive, receipt, split, subtotal
 
 ITEMS = [("Tea", 250, 2), ("Cake", 325, 1)]
 BRITISH_COINS = [1, 2, 5, 10, 20, 50, 100, 200]
@@ -117,6 +117,24 @@ class MostExpensiveTest(unittest.TestCase):
 
     def test_an_empty_receipt_has_no_most_expensive_item(self):
         self.assertIsNone(most_expensive([]))
+
+
+class AveragePriceTest(unittest.TestCase):
+    def test_average_counts_quantities(self):
+        # 825p for 3 items (2 Tea, 1 Cake), not 2 lines.
+        self.assertEqual(average_price(ITEMS), 275)
+
+    def test_average_rounds_half_a_penny_up(self):
+        # 575p for 2 items is 287.5p.
+        self.assertEqual(average_price([("Tea", 250, 1), ("Cake", 325, 1)]), 288)
+
+    def test_average_rounds_to_the_nearest_penny(self):
+        # 302p for 3 items is 100.67p, and 301p for 3 is 100.33p.
+        self.assertEqual(average_price([("Bun", 100, 1), ("Pie", 101, 2)]), 101)
+        self.assertEqual(average_price([("Bun", 100, 2), ("Pie", 101, 1)]), 100)
+
+    def test_an_empty_receipt_averages_0(self):
+        self.assertEqual(average_price([]), 0)
 
 
 class ChangeTest(unittest.TestCase):
