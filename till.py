@@ -100,9 +100,9 @@ def change(amount, coins):
 
     Works for any set of coins, not only ones where taking the largest coin
     each time is enough: change(6, [1, 3, 4]) is [3, 3]. Raises ValueError
-    when no coins are given, even for an amount of 0, when amount is
-    negative, when no combination of the coins makes it, or when a coin is
-    not worth at least 1.
+    when amount is negative, when no combination of the coins makes it, or
+    when a coin is not worth at least 1. Giving no coins at all is refused
+    too, even for an amount of 0.
     """
     coins = sorted(set(coins))
     if not coins:
