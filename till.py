@@ -24,11 +24,13 @@ def subtotal(items):
 
 
 def receipt(items, discount=None):
-    """The receipt as text: one line per item, then the total, then how many items were bought.
+    """The receipt as text: item lines, total, items bought, average price.
 
-    With a percentage ``discount``, a Discount line shows the pence taken off
-    before the reduced total. A discount below 0% or above 100% is refused,
-    and so is a negative price or quantity, with a ValueError naming the item.
+    The Average line is average_price of the items, before any discount. It
+    is left out when nothing was bought, as on an empty receipt. With a
+    percentage ``discount``, a Discount line shows the pence taken off before
+    the reduced total. A discount below 0% or above 100% is refused, and so
+    is a negative price or quantity, with a ValueError naming the item.
     An item whose name is empty or only spaces is refused too.
     """
     if discount is not None and not 0 <= discount <= 100:
@@ -42,7 +44,10 @@ def receipt(items, discount=None):
         total -= taken_off
     count = _items_bought(items)
     count_line = f"{count} item" if count == 1 else f"{count} items"
-    return "\n".join([*lines, f"Total {total}", count_line])
+    lines += [f"Total {total}", count_line]
+    if count:
+        lines.append(f"Average {average_price(items)}")
+    return "\n".join(lines)
 
 
 def most_expensive(items):
