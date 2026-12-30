@@ -40,6 +40,22 @@ class TillTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Cake"):
             receipt([("Tea", 250, 2), ("Cake", -325, 1)])
 
+    def test_subtotal_refuses_an_empty_name(self):
+        with self.assertRaisesRegex(ValueError, "name is missing"):
+            subtotal([("Tea", 250, 2), ("", 325, 1)])
+
+    def test_subtotal_refuses_a_name_of_only_spaces(self):
+        with self.assertRaisesRegex(ValueError, "name is missing"):
+            subtotal([("Tea", 250, 2), ("   ", 325, 1)])
+
+    def test_receipt_refuses_an_empty_name(self):
+        with self.assertRaisesRegex(ValueError, "name is missing"):
+            receipt([("Tea", 250, 2), ("", 325, 1)])
+
+    def test_receipt_refuses_a_name_of_only_spaces(self):
+        with self.assertRaisesRegex(ValueError, "name is missing"):
+            receipt([("Tea", 250, 2), ("   ", 325, 1)])
+
     def test_a_price_of_zero_is_fine(self):
         items = [("Tea", 0, 2), ("Cake", 325, 1)]
         self.assertEqual(subtotal(items), 325)

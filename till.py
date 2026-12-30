@@ -8,10 +8,13 @@ from fractions import Fraction
 def subtotal(items):
     """Total price of (name, price, quantity) items.
 
-    Raises ValueError naming the item when a price or quantity is negative.
+    Raises ValueError naming the item when a price or quantity is negative,
+    and saying the name is missing when it is empty or only spaces.
     """
     total = 0
     for name, price, quantity in items:
+        if not name.strip():
+            raise ValueError(f"name is missing for an item priced {price}, got {name!r}")
         if quantity < 0:
             raise ValueError(f"quantity of {name} must not be negative, got {quantity}")
         if price < 0:
@@ -26,6 +29,7 @@ def receipt(items, discount=None):
     With a percentage ``discount``, a Discount line shows the pence taken off
     before the reduced total. A discount below 0% or above 100% is refused,
     and so is a negative price or quantity, with a ValueError naming the item.
+    An item whose name is empty or only spaces is refused too.
     """
     if discount is not None and not 0 <= discount <= 100:
         raise ValueError(f"discount must be between 0 and 100 percent, not {discount}")
