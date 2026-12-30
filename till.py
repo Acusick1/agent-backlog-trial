@@ -40,7 +40,7 @@ def receipt(items, discount=None):
         taken_off = math.floor(total * Fraction(str(discount)) / 100 + Fraction(1, 2))
         lines.append(f"Discount {taken_off}")
         total -= taken_off
-    count = sum(quantity for _, _, quantity in items)
+    count = _items_bought(items)
     count_line = f"{count} item" if count == 1 else f"{count} items"
     return "\n".join([*lines, f"Total {total}", count_line])
 
@@ -53,24 +53,30 @@ def most_expensive(items):
     return max(items, key=_unit_price, default=None)
 
 
+def _unit_price(item):
+    _, price, _ = item
+    return price
+
+
 def average_price(items):
     """The average price per item bought, in pence, counting quantities.
 
     Rounded to the nearest penny, with half a penny rounded up. An empty
-    receipt gives 0. Items are checked as subtotal checks them.
+    receipt, or one where nothing was bought, gives 0. A negative price or
+    quantity is refused with a ValueError naming the item, and so is an item
+    whose name is empty or only spaces.
     """
     items = list(items)
     total = subtotal(items)
-    count = sum(quantity for _, _, quantity in items)
+    count = _items_bought(items)
     if not count:
         return 0
     # Whole-number arithmetic: adding half the count before dividing rounds half up.
     return (2 * total + count) // (2 * count)
 
 
-def _unit_price(item):
-    _, price, _ = item
-    return price
+def _items_bought(items):
+    return sum(quantity for _, _, quantity in items)
 
 
 def split(items, people):
