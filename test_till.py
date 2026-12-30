@@ -1,6 +1,6 @@
 import unittest
 
-from till import change, receipt, split, subtotal
+from till import change, most_expensive, receipt, split, subtotal
 
 ITEMS = [("Tea", 250, 2), ("Cake", 325, 1)]
 BRITISH_COINS = [1, 2, 5, 10, 20, 50, 100, 200]
@@ -88,6 +88,12 @@ class TillTest(unittest.TestCase):
             receipt(ITEMS, discount=100),
             "Tea x2 500\nCake x1 325\nDiscount 825\nTotal 0\n3 items",
         )
+
+
+class MostExpensiveTest(unittest.TestCase):
+    def test_the_item_with_the_highest_unit_price(self):
+        # Tea costs more in all (500p) but Cake has the higher unit price.
+        self.assertEqual(most_expensive(ITEMS), ("Cake", 325, 1))
 
 
 class ChangeTest(unittest.TestCase):

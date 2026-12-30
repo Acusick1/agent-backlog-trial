@@ -41,6 +41,11 @@ def receipt(items, discount=None):
     return "\n".join([*lines, f"Total {total}", count_line])
 
 
+def most_expensive(items):
+    """The (name, price, quantity) item with the highest unit price."""
+    return max(items, key=lambda item: item[1])
+
+
 def split(items, people):
     """What each of people pays for the items, in pence.
 
